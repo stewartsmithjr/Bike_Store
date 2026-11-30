@@ -12,8 +12,10 @@ namespace Bike_Store
 {
     public partial class Main_Menu : Form
     {
-        public Main_Menu()
+        Login_Form login_Form;
+        public Main_Menu(Login_Form loginForm)
         {
+            login_Form = loginForm;
             InitializeComponent();
         }
 
@@ -52,7 +54,8 @@ namespace Bike_Store
 
         private void logoutBttn_Click(object sender, EventArgs e)
         {
-
+            login_Form.Logout();
+            
         }
 
         private void salesReportsFormBttn_Click(object sender, EventArgs e)
@@ -63,6 +66,22 @@ namespace Bike_Store
         private void shoppingCartFormBttn_Click(object sender, EventArgs e)
         {
 
+        }
+
+        private void exitToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            Application.Exit();
+        }
+
+        private void logoutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            login_Form.Logout();
+            
+        }
+
+        private void newOrderToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+           
         }
     }
 }

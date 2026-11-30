@@ -166,6 +166,7 @@
             this.Controls.Add(this.loginLabel);
             this.Name = "Login_Form";
             this.Text = "Login";
+            this.Load += new System.EventHandler(this.Login_Form_Load);
             this.loginPanel.ResumeLayout(false);
             this.loginPanel.PerformLayout();
             this.ResumeLayout(false);

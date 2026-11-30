@@ -26,7 +26,9 @@ namespace Bike_Store
 
            connectionString = ConfigurationManager.ConnectionStrings["Bike_Store_DB"].ConnectionString;
 
-            mainMenuForm = new Main_Menu();
+            
+
+   
             
             
         }
@@ -58,8 +60,10 @@ namespace Bike_Store
             if(validLogin)
             {
                 this.Hide();
+
+                mainMenuForm = new Main_Menu(this);
                 mainMenuForm.ShowDialog();
-                this.Close();
+                
             }
            
         }
@@ -77,8 +81,12 @@ namespace Bike_Store
 
        
 
-        void Logout()
+        public void Logout()
         {
+            mainMenuForm.Close();
+            this.Show();
+            usernameTextBox.Text = "";
+            passwordMaskedTextBox.Text = "";
 
         }
 
@@ -95,6 +103,12 @@ namespace Bike_Store
             {
                 MessageBox.Show("This user has already been created");
             }
+        }
+
+        private void Login_Form_Load(object sender, EventArgs e)
+        {
+            usernameTextBox.Text = "";
+            passwordMaskedTextBox.Text = "";
         }
     }
 }
