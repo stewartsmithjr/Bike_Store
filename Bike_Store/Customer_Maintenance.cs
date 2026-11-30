@@ -77,6 +77,11 @@ namespace Bike_Store
         {
             MessageBox.Show("Database operations are not implemented yet.");
         }
+
+        private void grpCustomerMaintenance_Enter(object sender, EventArgs e)
+        {
+
+        }
     }
     
 }

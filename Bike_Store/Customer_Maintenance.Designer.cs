@@ -216,6 +216,7 @@
             this.grpCustomerMaintenance.TabIndex = 5;
             this.grpCustomerMaintenance.TabStop = false;
             this.grpCustomerMaintenance.Text = "Info";
+            this.grpCustomerMaintenance.Enter += new System.EventHandler(this.grpCustomerMaintenance_Enter);
             // 
             // Customer_Maintenance
             // 
