@@ -74,21 +74,6 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
-<<<<<<< HEAD
-=======
-    <Compile Include="Sales_Report.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Sales_Report.Designer.cs">
-      <DependentUpon>Sales_Report.cs</DependentUpon>
-    </Compile>
-    <Compile Include="Shopping_Cart.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Shopping_Cart.Designer.cs">
-      <DependentUpon>Shopping_Cart.cs</DependentUpon>
-    </Compile>
->>>>>>> 3c051b7 (Add user login and fix LocalDB database error)
     <Compile Include="Validation_Helper.cs" />
     <EmbeddedResource Include="Customer_Maintenance.resx">
       <DependentUpon>Customer_Maintenance.cs</DependentUpon>
