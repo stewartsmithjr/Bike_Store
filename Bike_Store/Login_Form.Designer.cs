@@ -36,7 +36,6 @@
             this.loginBttn = new System.Windows.Forms.Button();
             this.exitBttn = new System.Windows.Forms.Button();
             this.loginPanel = new System.Windows.Forms.Panel();
-            this.createUserBttn = new System.Windows.Forms.Button();
             this.loginPanel.SuspendLayout();
             this.SuspendLayout();
             // 
@@ -146,22 +145,11 @@
             this.loginPanel.Size = new System.Drawing.Size(461, 249);
             this.loginPanel.TabIndex = 6;
             // 
-            // createUserBttn
-            // 
-            this.createUserBttn.Location = new System.Drawing.Point(364, 404);
-            this.createUserBttn.Name = "createUserBttn";
-            this.createUserBttn.Size = new System.Drawing.Size(75, 23);
-            this.createUserBttn.TabIndex = 7;
-            this.createUserBttn.Text = "Create User";
-            this.createUserBttn.UseVisualStyleBackColor = true;
-            this.createUserBttn.Click += new System.EventHandler(this.createUserBttn_Click);
-            // 
             // Login_Form
             // 
             this.AutoScaleDimensions = new System.Drawing.SizeF(6F, 13F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.ClientSize = new System.Drawing.Size(800, 450);
-            this.Controls.Add(this.createUserBttn);
             this.Controls.Add(this.loginPanel);
             this.Controls.Add(this.loginLabel);
             this.Name = "Login_Form";
@@ -184,6 +172,5 @@
         private System.Windows.Forms.Button loginBttn;
         private System.Windows.Forms.Button exitBttn;
         private System.Windows.Forms.Panel loginPanel;
-        private System.Windows.Forms.Button createUserBttn;
     }
 }

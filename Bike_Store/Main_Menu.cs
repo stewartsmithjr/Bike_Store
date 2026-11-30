@@ -128,5 +128,13 @@ namespace Bike_Store
 
             MessageBox.Show(aboutMessage, "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
+
+        private void createUserToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Create_User form = new Create_User())
+            {
+                form.ShowDialog();
+            }
+        }
     }
 }

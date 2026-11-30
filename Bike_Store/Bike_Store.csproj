@@ -47,6 +47,12 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Create_User.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Include="Create_User.Designer.cs">
+      <DependentUpon>Create_User.cs</DependentUpon>
+    </Compile>
     <Compile Include="Error_Log.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -96,8 +102,12 @@
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Shopping_Cart.Designer.cs">
-      <DependentUpon>Shopping_Cart.cs</DependentUpon>    </Compile>
+      <DependentUpon>Shopping_Cart.cs</DependentUpon>
+    </Compile>
     <Compile Include="Validation_Helper.cs" />
+    <EmbeddedResource Include="Create_User.resx">
+      <DependentUpon>Create_User.cs</DependentUpon>
+    </EmbeddedResource>
     <EmbeddedResource Include="Customer_Maintenance.resx">
       <DependentUpon>Customer_Maintenance.cs</DependentUpon>
     </EmbeddedResource>
