@@ -85,7 +85,7 @@
             // maskedtxtPhone
             // 
             this.maskedtxtPhone.Location = new System.Drawing.Point(76, 242);
-            this.maskedtxtPhone.Mask = "(999) 000-0000";
+            this.maskedtxtPhone.Mask = "(000) 000-0000";
             this.maskedtxtPhone.Name = "maskedtxtPhone";
             this.maskedtxtPhone.Size = new System.Drawing.Size(93, 22);
             this.maskedtxtPhone.TabIndex = 4;
@@ -183,6 +183,7 @@
             this.dgvCustomers.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
             this.dgvCustomers.Size = new System.Drawing.Size(708, 165);
             this.dgvCustomers.TabIndex = 9;
+            this.dgvCustomers.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvCustomers_CellClick);
             // 
             // lblPhone
             // 

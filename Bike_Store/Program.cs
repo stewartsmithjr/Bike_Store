@@ -3,6 +3,7 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
 using System.Windows.Forms;
+using System.IO;
 
 namespace Bike_Store
 {
@@ -16,8 +17,9 @@ namespace Bike_Store
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+            AppDomain.CurrentDomain.SetData("DataDirectory", Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..")));
             Application.Run(new Main_Menu());
-            // Application.Run(new Invoice());
+            // Application.Run(new Invoice(71902));
         }
     }
 }
