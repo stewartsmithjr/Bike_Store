@@ -92,7 +92,41 @@ namespace Bike_Store
 
         private void newOrderToolStripMenuItem_Click(object sender, EventArgs e)
         {
-           
+            using (Shopping_Cart form = new Shopping_Cart())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void customerToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Customer_Maintenance form = new Customer_Maintenance())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void productsToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Product_Maintenance form = new Product_Maintenance())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void viewErrorLogToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            using (Error_Log form = new Error_Log())
+            {
+                form.ShowDialog();
+            }
+        }
+
+        private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            string aboutMessage = "Bike Store Application\nVersion 1.0\nDeveloped by:Yandro Agulla\r\nKyara Crews\r\nKyara Crews\r\nJoao-Roberto Doering\r\nJoao-Roberto Doering\r\nStewart Smith Jr\r\nStewart Smith Jr ";
+
+            MessageBox.Show(aboutMessage, "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
     }
 }
