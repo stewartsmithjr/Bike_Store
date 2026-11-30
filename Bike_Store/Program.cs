@@ -16,6 +16,8 @@ namespace Bike_Store
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
+
+            AppDomain.CurrentDomain.SetData("DataDirectory", System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..")));
             Application.Run(new Login_Form());
             // Application.Run(new Invoice());
         }
