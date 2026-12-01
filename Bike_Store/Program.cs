@@ -17,9 +17,11 @@ namespace Bike_Store
         {
             Application.EnableVisualStyles();
             Application.SetCompatibleTextRenderingDefault(false);
-            AppDomain.CurrentDomain.SetData("DataDirectory", Path.GetFullPath(Path.Combine(AppDomain.CurrentDomain.BaseDirectory,@"..\..")));
-            Application.Run(new Main_Menu());
-            // Application.Run(new Invoice(71902));
+
+            AppDomain.CurrentDomain.SetData("DataDirectory", System.IO.Path.GetFullPath(System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory, @"..\..")));
+           
+            Application.Run(new Login_Form());
+            // Application.Run(new Invoice());
         }
     }
 }
