@@ -84,6 +84,7 @@
     <Compile Include="Main_Menu.Designer.cs">
       <DependentUpon>Main_Menu.cs</DependentUpon>
     </Compile>
+    <Compile Include="ProductData.cs" />
     <Compile Include="Product_Maintenance.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -98,6 +99,7 @@
     <Compile Include="Sales_Report.Designer.cs">
       <DependentUpon>Sales_Report.cs</DependentUpon>
     </Compile>
+    <Compile Include="ShoppingCartData.cs" />
     <Compile Include="Shopping_Cart.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -152,9 +154,12 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BikeStore.mdf" />
+    <Content Include="BikeStore.mdf">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
     <Content Include="BikeStore_log.ldf">
       <DependentUpon>BikeStore.mdf</DependentUpon>
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
