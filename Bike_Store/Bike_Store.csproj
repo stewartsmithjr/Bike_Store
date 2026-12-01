@@ -47,6 +47,7 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Customer.cs" />
     <Compile Include="Create_User.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -71,13 +72,7 @@
     <Compile Include="Invoice.Designer.cs">
       <DependentUpon>Invoice.cs</DependentUpon>
     </Compile>
-    <Compile Include="Login.cs" />
-    <Compile Include="Login_Form.cs">
-      <SubType>Form</SubType>
-    </Compile>
-    <Compile Include="Login_Form.Designer.cs">
-      <DependentUpon>Login_Form.cs</DependentUpon>
-    </Compile>
+    <Compile Include="InvoiceData.cs" />
     <Compile Include="Main_Menu.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -154,13 +149,16 @@
     <None Include="App.config" />
   </ItemGroup>
   <ItemGroup>
-    <Content Include="BikeStore.mdf">
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
-    </Content>
+    <Content Include="BikeStore.mdf" />
     <Content Include="BikeStore_log.ldf">
       <DependentUpon>BikeStore.mdf</DependentUpon>
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
+    <None Include="StoredProcedures\usp_Customer_Add.sql" />
+    <None Include="StoredProcedures\usp_Customer_Search.sql" />
+    <None Include="StoredProcedures\usp_Customer_Update.sql" />
+    <None Include="StoredProcedures\usp_Invoice_Details.sql" />
+    <None Include="StoredProcedures\usp_Invoice_Header.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

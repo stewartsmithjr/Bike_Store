@@ -15,18 +15,38 @@ namespace Bike_Store
     {
 
         private PrintDocument receiptDocument = new PrintDocument();
+        private int receiptRowIndex = 0;
 
+        private int salesOrderID;
 
         public Invoice()
         {
             InitializeComponent();
         }
 
+        public Invoice(int orderID) : this()
+        {
+            salesOrderID = orderID;
+        }
+
         private void dgvReceipt_CellContentClick(object sender, DataGridViewCellEventArgs e)
         {
 
         }
+        private void Invoice_Load(object sender, EventArgs e)
+        {
+            btnPrintReceipt.Enabled = false;
 
+            if (salesOrderID > 0)
+            {
+                LoadInvoice(salesOrderID);
+            }
+            else
+            {
+                MessageBox.Show("|| No sales order was selected ||");
+            }
+        }
+        /*
         private void Invoice_Load(object sender, EventArgs e)
         {
             outOrderNumber.Text = "SO-000123";
@@ -43,7 +63,55 @@ namespace Bike_Store
             outTax.Text = "$31.20";
             outTotal.Text = "$551.20";
         }
+        */
+        private void LoadInvoice(int salesOrderID)
+        {
+            try
+            {
+                DataTable header = InvoiceData.GetHeader(salesOrderID);
 
+                if (header.Rows.Count == 0)
+                {
+                    MessageBox.Show("|| Sales order not found ||");
+                    return;
+                }
+
+                DataRow order = header.Rows[0];
+
+                outOrderNumber.Text = Convert.ToString(order["SalesOrderNumber"]);
+                outOrderDate.Text = Convert.ToDateTime(order["OrderDate"]).ToString("MM/dd/yyyy");
+                outCustomer.Text = Convert.ToString(order["CustomerName"]);
+                outSubtotal.Text = Convert.ToDecimal(order["SubTotal"]).ToString("C2",
+                        System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+                outTax.Text = Convert.ToDecimal(order["TaxAmt"]).ToString("C2",
+                        System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+                outFreight.Text = Convert.ToDecimal(order["Freight"]).ToString("C2",
+                        System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+                outTotal.Text = Convert.ToDecimal(order["TotalDue"]).ToString("C2",
+                        System.Globalization.CultureInfo.GetCultureInfo("en-US"));
+
+                DataTable details = InvoiceData.GetDetails(salesOrderID);
+
+                dgvReceipt.Rows.Clear();
+
+                foreach (DataRow product in details.Rows)
+                {
+                    dgvReceipt.Rows.Add(
+                        product["ProductNumber"], product["ProductName"], product["OrderQty"],
+                        Convert.ToDecimal(product["UnitPrice"]).ToString("C2",
+                            System.Globalization.CultureInfo.GetCultureInfo("en-US")),
+                        Convert.ToDecimal(product["LineTotal"]).ToString("C2",
+                            System.Globalization.CultureInfo.GetCultureInfo("en-US"))
+                    );
+                }
+                btnPrintReceipt.Enabled = details.Rows.Count > 0;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.GetBaseException().Message,"|| Invoice Database Error ||",
+                    MessageBoxButtons.OK,MessageBoxIcon.Error);
+            }
+        }
         private void btnCloseReceipt_Click(object sender, EventArgs e)
         {
             this.Close();
@@ -52,6 +120,9 @@ namespace Bike_Store
         private void btnPrintReceipt_Click(object sender, EventArgs e)
         {
             ConfigureReceiptPaper();
+
+            receiptDocument.BeginPrint -= ReceiptDocument_BeginPrint;
+            receiptDocument.BeginPrint += ReceiptDocument_BeginPrint;
 
             receiptDocument.PrintPage -= ReceiptDocument_PrintPage;
             receiptDocument.PrintPage += ReceiptDocument_PrintPage;
@@ -63,6 +134,10 @@ namespace Bike_Store
                 preview.Height = 800;
                 preview.ShowDialog();
             }
+        }
+        private void ReceiptDocument_BeginPrint(object sender, PrintEventArgs e)
+        {
+            receiptRowIndex = 0;
         }
 
 
@@ -173,10 +248,15 @@ namespace Bike_Store
                 g.DrawLine(Pens.Gray, x, y, right, y);
                 y += 8;
 
-                foreach (DataGridViewRow row in dgvReceipt.Rows)
+                while (receiptRowIndex < dgvReceipt.Rows.Count)
                 {
+                    DataGridViewRow row = dgvReceipt.Rows[receiptRowIndex];
+
                     if (row.IsNewRow)
+                    {
+                        receiptRowIndex++;
                         continue;
+                    }
 
                     string productName =
                         Convert.ToString(row.Cells[1].Value);
@@ -194,6 +274,11 @@ namespace Bike_Store
 
                     float rowHeight = Math.Max(
                         28, nameSize.Height + 10);
+                    if (y + rowHeight + 6 > e.MarginBounds.Bottom)
+                    {
+                        e.HasMorePages = true;
+                        return;
+                    }
 
                     g.DrawString(
                         productName,
@@ -224,6 +309,14 @@ namespace Bike_Store
                         Pens.LightGray, x, y, right, y);
 
                     y += 6;
+
+                    receiptRowIndex++;
+                }
+
+                if (y + 250 > e.MarginBounds.Bottom)
+                {
+                    e.HasMorePages = true;
+                    return;
                 }
 
                 y += 12;
@@ -246,6 +339,18 @@ namespace Bike_Store
 
                 g.DrawString(
                     outTax.Text,
+                    bodyFont, Brushes.Black,
+                    new RectangleF(x, y, width, 22),
+                    rightAlign);
+
+                y += 25;
+
+                g.DrawString(
+                    "Freight",
+                    bodyFont, Brushes.Black, x, y);
+
+                g.DrawString(
+                    outFreight.Text,
                     bodyFont, Brushes.Black,
                     new RectangleF(x, y, width, 22),
                     rightAlign);
