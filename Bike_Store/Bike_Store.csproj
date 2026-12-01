@@ -47,7 +47,9 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Create_User.cs" />
+    <Compile Include="Create_User.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Create_User.Designer.cs">
       <DependentUpon>Create_User.cs</DependentUpon>
     </Compile>
@@ -70,7 +72,9 @@
       <DependentUpon>Invoice.cs</DependentUpon>
     </Compile>
     <Compile Include="Login.cs" />
-    <Compile Include="Login_Form.cs" />
+    <Compile Include="Login_Form.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Login_Form.Designer.cs">
       <DependentUpon>Login_Form.cs</DependentUpon>
     </Compile>
@@ -80,7 +84,9 @@
     <Compile Include="Main_Menu.Designer.cs">
       <DependentUpon>Main_Menu.cs</DependentUpon>
     </Compile>
-    <Compile Include="Product_Maintenance.cs" />
+    <Compile Include="Product_Maintenance.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Product_Maintenance.Designer.cs">
       <DependentUpon>Product_Maintenance.cs</DependentUpon>
     </Compile>
@@ -93,7 +99,9 @@
     <Compile Include="Sales_Report.Designer.cs">
       <DependentUpon>Sales_Report.cs</DependentUpon>
     </Compile>
-    <Compile Include="Shopping_Cart.cs" />
+    <Compile Include="Shopping_Cart.cs">
+      <SubType>Form</SubType>
+    </Compile>
     <Compile Include="Shopping_Cart.Designer.cs">
       <DependentUpon>Shopping_Cart.cs</DependentUpon>
     </Compile>
