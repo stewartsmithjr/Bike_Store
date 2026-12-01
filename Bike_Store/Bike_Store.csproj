@@ -86,6 +86,7 @@
     <Compile Include="Main_Menu.Designer.cs">
       <DependentUpon>Main_Menu.cs</DependentUpon>
     </Compile>
+    <Compile Include="ProductData.cs" />
     <Compile Include="Product_Maintenance.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -101,6 +102,7 @@
     <Compile Include="Sales_Report.Designer.cs">
       <DependentUpon>Sales_Report.cs</DependentUpon>
     </Compile>
+    <Compile Include="ShoppingCartData.cs" />
     <Compile Include="Shopping_Cart.cs">
       <SubType>Form</SubType>
     </Compile>
