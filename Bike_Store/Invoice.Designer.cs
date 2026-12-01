@@ -50,6 +50,8 @@
             this.btnPrintReceipt = new System.Windows.Forms.Button();
             this.btnCloseReceipt = new System.Windows.Forms.Button();
             this.grpReceiptDetails = new System.Windows.Forms.GroupBox();
+            this.lblFreight = new System.Windows.Forms.Label();
+            this.outFreight = new System.Windows.Forms.Label();
             ((System.ComponentModel.ISupportInitialize)(this.dgvReceipt)).BeginInit();
             this.grpReceiptDetails.SuspendLayout();
             this.SuspendLayout();
@@ -67,7 +69,7 @@
             // lblSalesOrder
             // 
             this.lblSalesOrder.AutoSize = true;
-            this.lblSalesOrder.Location = new System.Drawing.Point(237, 45);
+            this.lblSalesOrder.Location = new System.Drawing.Point(237, 32);
             this.lblSalesOrder.Name = "lblSalesOrder";
             this.lblSalesOrder.Size = new System.Drawing.Size(133, 16);
             this.lblSalesOrder.TabIndex = 1;
@@ -76,7 +78,7 @@
             // outOrderNumber
             // 
             this.outOrderNumber.AutoSize = true;
-            this.outOrderNumber.Location = new System.Drawing.Point(480, 45);
+            this.outOrderNumber.Location = new System.Drawing.Point(480, 32);
             this.outOrderNumber.Name = "outOrderNumber";
             this.outOrderNumber.Size = new System.Drawing.Size(72, 16);
             this.outOrderNumber.TabIndex = 2;
@@ -85,7 +87,7 @@
             // lblOrderDate
             // 
             this.lblOrderDate.AutoSize = true;
-            this.lblOrderDate.Location = new System.Drawing.Point(237, 84);
+            this.lblOrderDate.Location = new System.Drawing.Point(237, 71);
             this.lblOrderDate.Name = "lblOrderDate";
             this.lblOrderDate.Size = new System.Drawing.Size(76, 16);
             this.lblOrderDate.TabIndex = 3;
@@ -94,7 +96,7 @@
             // outOrderDate
             // 
             this.outOrderDate.AutoSize = true;
-            this.outOrderDate.Location = new System.Drawing.Point(480, 84);
+            this.outOrderDate.Location = new System.Drawing.Point(480, 71);
             this.outOrderDate.Name = "outOrderDate";
             this.outOrderDate.Size = new System.Drawing.Size(71, 16);
             this.outOrderDate.TabIndex = 4;
@@ -103,7 +105,7 @@
             // lblCustomer
             // 
             this.lblCustomer.AutoSize = true;
-            this.lblCustomer.Location = new System.Drawing.Point(237, 125);
+            this.lblCustomer.Location = new System.Drawing.Point(237, 112);
             this.lblCustomer.Name = "lblCustomer";
             this.lblCustomer.Size = new System.Drawing.Size(67, 16);
             this.lblCustomer.TabIndex = 5;
@@ -112,7 +114,7 @@
             // outCustomer
             // 
             this.outCustomer.AutoSize = true;
-            this.outCustomer.Location = new System.Drawing.Point(480, 125);
+            this.outCustomer.Location = new System.Drawing.Point(480, 112);
             this.outCustomer.Name = "outCustomer";
             this.outCustomer.Size = new System.Drawing.Size(73, 16);
             this.outCustomer.TabIndex = 6;
@@ -121,7 +123,7 @@
             // lblSubtotal
             // 
             this.lblSubtotal.AutoSize = true;
-            this.lblSubtotal.Location = new System.Drawing.Point(611, 440);
+            this.lblSubtotal.Location = new System.Drawing.Point(599, 331);
             this.lblSubtotal.Name = "lblSubtotal";
             this.lblSubtotal.Size = new System.Drawing.Size(59, 16);
             this.lblSubtotal.TabIndex = 7;
@@ -130,7 +132,7 @@
             // outSubtotal
             // 
             this.outSubtotal.AutoSize = true;
-            this.outSubtotal.Location = new System.Drawing.Point(677, 440);
+            this.outSubtotal.Location = new System.Drawing.Point(665, 331);
             this.outSubtotal.Name = "outSubtotal";
             this.outSubtotal.Size = new System.Drawing.Size(52, 16);
             this.outSubtotal.TabIndex = 8;
@@ -139,7 +141,7 @@
             // lblTax
             // 
             this.lblTax.AutoSize = true;
-            this.lblTax.Location = new System.Drawing.Point(611, 472);
+            this.lblTax.Location = new System.Drawing.Point(599, 363);
             this.lblTax.Name = "lblTax";
             this.lblTax.Size = new System.Drawing.Size(33, 16);
             this.lblTax.TabIndex = 9;
@@ -148,7 +150,7 @@
             // outTax
             // 
             this.outTax.AutoSize = true;
-            this.outTax.Location = new System.Drawing.Point(677, 472);
+            this.outTax.Location = new System.Drawing.Point(665, 363);
             this.outTax.Name = "outTax";
             this.outTax.Size = new System.Drawing.Size(45, 16);
             this.outTax.TabIndex = 10;
@@ -185,7 +187,7 @@
             this.colQuantity,
             this.colUnitPrice,
             this.colLineTotal});
-            this.dgvReceipt.Location = new System.Drawing.Point(27, 263);
+            this.dgvReceipt.Location = new System.Drawing.Point(6, 159);
             this.dgvReceipt.MultiSelect = false;
             this.dgvReceipt.Name = "dgvReceipt";
             this.dgvReceipt.ReadOnly = true;
@@ -254,18 +256,43 @@
             // 
             // grpReceiptDetails
             // 
+            this.grpReceiptDetails.Controls.Add(this.outFreight);
+            this.grpReceiptDetails.Controls.Add(this.lblFreight);
             this.grpReceiptDetails.Controls.Add(this.outOrderDate);
             this.grpReceiptDetails.Controls.Add(this.lblSalesOrder);
+            this.grpReceiptDetails.Controls.Add(this.dgvReceipt);
             this.grpReceiptDetails.Controls.Add(this.outOrderNumber);
+            this.grpReceiptDetails.Controls.Add(this.outTax);
             this.grpReceiptDetails.Controls.Add(this.lblOrderDate);
+            this.grpReceiptDetails.Controls.Add(this.lblTax);
             this.grpReceiptDetails.Controls.Add(this.lblCustomer);
+            this.grpReceiptDetails.Controls.Add(this.outSubtotal);
             this.grpReceiptDetails.Controls.Add(this.outCustomer);
+            this.grpReceiptDetails.Controls.Add(this.lblSubtotal);
             this.grpReceiptDetails.Location = new System.Drawing.Point(12, 78);
             this.grpReceiptDetails.Name = "grpReceiptDetails";
             this.grpReceiptDetails.Size = new System.Drawing.Size(808, 463);
             this.grpReceiptDetails.TabIndex = 16;
             this.grpReceiptDetails.TabStop = false;
             this.grpReceiptDetails.Text = "Details";
+            // 
+            // lblFreight
+            // 
+            this.lblFreight.AutoSize = true;
+            this.lblFreight.Location = new System.Drawing.Point(599, 394);
+            this.lblFreight.Name = "lblFreight";
+            this.lblFreight.Size = new System.Drawing.Size(51, 16);
+            this.lblFreight.TabIndex = 14;
+            this.lblFreight.Text = "Freight:";
+            // 
+            // outFreight
+            // 
+            this.outFreight.AutoSize = true;
+            this.outFreight.Location = new System.Drawing.Point(665, 394);
+            this.outFreight.Name = "outFreight";
+            this.outFreight.Size = new System.Drawing.Size(38, 16);
+            this.outFreight.TabIndex = 15;
+            this.outFreight.Text = "$0.00";
             // 
             // Invoice
             // 
@@ -274,13 +301,8 @@
             this.ClientSize = new System.Drawing.Size(832, 553);
             this.Controls.Add(this.btnCloseReceipt);
             this.Controls.Add(this.btnPrintReceipt);
-            this.Controls.Add(this.dgvReceipt);
             this.Controls.Add(this.outTotal);
             this.Controls.Add(this.lblTotal);
-            this.Controls.Add(this.outTax);
-            this.Controls.Add(this.lblTax);
-            this.Controls.Add(this.outSubtotal);
-            this.Controls.Add(this.lblSubtotal);
             this.Controls.Add(this.lblSalesReceipt);
             this.Controls.Add(this.grpReceiptDetails);
             this.FormBorderStyle = System.Windows.Forms.FormBorderStyle.FixedSingle;
@@ -321,5 +343,7 @@
         private System.Windows.Forms.Button btnPrintReceipt;
         private System.Windows.Forms.Button btnCloseReceipt;
         private System.Windows.Forms.GroupBox grpReceiptDetails;
+        private System.Windows.Forms.Label outFreight;
+        private System.Windows.Forms.Label lblFreight;
     }
 }
