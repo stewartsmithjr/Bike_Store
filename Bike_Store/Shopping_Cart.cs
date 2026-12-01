@@ -341,8 +341,10 @@ namespace Bike_Store
                 "Order completed successfully!\nOrder ID: "
                 + completedOrderID);
 
-            // Invoice integration goes here after
-            // the updated Invoice branch is merged.
+            using (Invoice invoice = new Invoice(completedOrderID))
+            {
+                invoice.ShowDialog();
+            }
         }
 
         private void textBox1_TextChanged(
