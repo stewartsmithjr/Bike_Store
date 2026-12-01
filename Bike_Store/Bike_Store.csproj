@@ -47,13 +47,13 @@
     <Reference Include="System.Xml" />
   </ItemGroup>
   <ItemGroup>
-    <Compile Include="Customer.cs" />
     <Compile Include="Create_User.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Create_User.Designer.cs">
       <DependentUpon>Create_User.cs</DependentUpon>
     </Compile>
+    <Compile Include="Customer.cs" />
     <Compile Include="Error_Log.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -86,7 +86,6 @@
     <Compile Include="Main_Menu.Designer.cs">
       <DependentUpon>Main_Menu.cs</DependentUpon>
     </Compile>
-    <Compile Include="ProductData.cs" />
     <Compile Include="Product_Maintenance.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -95,13 +94,13 @@
     </Compile>
     <Compile Include="Program.cs" />
     <Compile Include="Properties\AssemblyInfo.cs" />
+    <Compile Include="SalesReport.cs" />
     <Compile Include="Sales_Report.cs">
       <SubType>Form</SubType>
     </Compile>
     <Compile Include="Sales_Report.Designer.cs">
       <DependentUpon>Sales_Report.cs</DependentUpon>
     </Compile>
-    <Compile Include="ShoppingCartData.cs" />
     <Compile Include="Shopping_Cart.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -159,13 +158,13 @@
     <Content Include="BikeStore.mdf" />
     <Content Include="BikeStore_log.ldf">
       <DependentUpon>BikeStore.mdf</DependentUpon>
-      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
-    <None Include="StoredProcedures\usp_Customer_Add.sql" />
-    <None Include="StoredProcedures\usp_Customer_Search.sql" />
-    <None Include="StoredProcedures\usp_Customer_Update.sql" />
-    <None Include="StoredProcedures\usp_Invoice_Details.sql" />
-    <None Include="StoredProcedures\usp_Invoice_Header.sql" />
+    <Content Include="StoredProcedures\usp_Customer_Add.sql" />
+    <Content Include="StoredProcedures\usp_Customer_Search.sql" />
+    <Content Include="StoredProcedures\usp_Customer_Update.sql" />
+    <Content Include="StoredProcedures\usp_Invoice_Details.sql" />
+    <Content Include="StoredProcedures\usp_Invoice_Header.sql" />
+    <Content Include="StoredProcedures\usp_SalesReport_GetByDateRange.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

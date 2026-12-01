@@ -1,4 +1,5 @@
 using System;
+using System.IO;
 using System.Windows.Forms;
 
 namespace Bike_Store
@@ -14,14 +15,7 @@ namespace Bike_Store
         {
             Validation_Helper.ResetDateTimeRange(dtpStartDate, dtpStartTime, dtpEndDate, dtpEndTime);
 
-            // Sample rows from the screen design so the layout can be reviewed.
-            DateTime today = DateTime.Today;
-            dgvSalesReport.Rows.Clear();
-            dgvSalesReport.Rows.Add("SO71780", "BK-R50R-44", "Road-650 Red, 44", 1, today.AddHours(9.25), 419.46m);
-            dgvSalesReport.Rows.Add("SO71780", "BC-R205", "Road Bottle Cage", 2, today.AddHours(9.25), 10.79m);
-            dgvSalesReport.Rows.Add("SO71782", "HL-U509", "Sport-100 Helmet, Black", 3, today.AddHours(16.75), 62.99m);
-
-            outTotalSold.Text = "$493.24";
+          
         }
 
         private void btnGenerateReport_Click(object sender, EventArgs e)
@@ -29,21 +23,101 @@ namespace Bike_Store
             if (!Validation_Helper.ValidDateTimeRange(dtpStartDate, dtpStartTime, dtpEndDate, dtpEndTime))
                 return;
 
-            MessageBox.Show(
-                "Report date and time range passed validation.",
-                "Validation Successful!",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            
+            SalesReport report = new SalesReport(dtpStartDate, dtpEndDate, dgvSalesReport.Rows);
+
+            DataGridViewRowCollection salesRecords = report.GenerateReport();
+
+            outTotalSold.Text = report.GetTotalSold().ToString();
+
+
         }
 
         private void btnExportReport_Click(object sender, EventArgs e)
         {
-            MessageBox.Show("Report export is not implemented yet.");
+            SalesReport report = new SalesReport(dtpStartDate, dtpEndDate, dgvSalesReport.Rows);
+
+            ExportReport();
+
+
         }
 
+        private void ExportReport()
+        {
+            // Don't count the blank "new row" if the grid shows one
+            int dataRows = dgvSalesReport.AllowUserToAddRows
+                ? dgvSalesReport.Rows.Count - 1
+                : dgvSalesReport.Rows.Count;
+
+            if (dataRows <= 0)
+            {
+                MessageBox.Show("Generate a report before exporting.", "Nothing to Export",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
+            string fileName = "SalesReport_" +
+                dtpStartDate.Value.ToString("yyyy-MM-dd") + "_to_" +
+                dtpEndDate.Value.ToString("yyyy-MM-dd");
+
+            try
+            {
+                string folder = Environment.GetFolderPath(Environment.SpecialFolder.MyDocuments);
+                string filePath = Path.Combine(folder, fileName + ".txt");
+
+                // Get the grid as tab-separated text, with column headers
+                dgvSalesReport.ClipboardCopyMode = DataGridViewClipboardCopyMode.EnableAlwaysIncludeHeaderText;
+                dgvSalesReport.SelectAll();
+                DataObject gridData = dgvSalesReport.GetClipboardContent();
+                dgvSalesReport.ClearSelection();
+
+                string gridText = (gridData != null)
+                    ? gridData.GetText(TextDataFormat.UnicodeText)
+                    : "";
+
+                using (StreamWriter writer = new StreamWriter(filePath, false))
+                {
+                    writer.WriteLine("BIKE STORE - SALES REPORT");
+                    writer.WriteLine("From: " + dtpStartDate.Value.ToString("MM/dd/yyyy") +
+                                     "   To: " + dtpEndDate.Value.ToString("MM/dd/yyyy"));
+                    writer.WriteLine();
+                    writer.WriteLine(gridText);
+                    writer.WriteLine();
+                    writer.WriteLine("Total Sold: " + lblTotalSold.Text);
+                }
+
+                MessageBox.Show("Report exported to:\n" + filePath, "Export Complete",
+                    MessageBoxButtons.OK, MessageBoxIcon.Information);
+            }
+            catch (UnauthorizedAccessException)
+            {
+                MessageBox.Show("You don't have permission to save a file in this folder.",
+                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (IOException ex)
+            {
+                MessageBox.Show("Could not save the file. If it's open in another program, close it and try again.\n\n" + ex.Message,
+                    "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Unexpected error: " + ex.Message,
+                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
+        }
         private void btnClose_Click(object sender, EventArgs e)
         {
             this.Close();
+        }
+
+        private void dgvSalesReport_CellContentClick(object sender, DataGridViewCellEventArgs e)
+        {
+
+        }
+
+        private void grpReportRange_Enter(object sender, EventArgs e)
+        {
+
         }
     }
 }

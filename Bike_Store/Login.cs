@@ -35,9 +35,11 @@ namespace Bike_Store
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                string query1 = "SELECT username FROM Users WHERE username = @username";
-                using (SqlCommand checkUsername = new SqlCommand(query1, connection))
+
+                string procedureName = "dbo.usp_Login_UsernameExists";
+                using (SqlCommand checkUsername = new SqlCommand(procedureName, connection))
                 {
+                    checkUsername.CommandType = CommandType.StoredProcedure;
                     checkUsername.Parameters.AddWithValue("@username", Username);
 
                     
@@ -51,10 +53,11 @@ namespace Bike_Store
                     }
                 }
 
-                string query2 = "INSERT INTO Users (username, passwordHash) VALUES (@username,@password)";
+                string procedureName2 = "dbo.usp_Login_CreateUser";
 
-                using (SqlCommand sqlCommand = new SqlCommand(query2, connection))
+                using (SqlCommand sqlCommand = new SqlCommand(procedureName2, connection))
                 {
+                    sqlCommand.CommandType = CommandType.StoredProcedure;
                     sqlCommand.Parameters.AddWithValue("@username", Username);
                     sqlCommand.Parameters.AddWithValue("@password", hashedPassword);
 
@@ -114,10 +117,11 @@ namespace Bike_Store
             using (SqlConnection connection = new SqlConnection(connectionString))
             {
                 connection.Open();
-                string query1 = "SELECT passwordHash FROM Users WHERE username = @username";
+                string storedProcedure1 = "dbo.usp_Login_GetPasswordHash";
 
-                using (SqlCommand getPasswordHash = new SqlCommand(query1, connection))
+                using (SqlCommand getPasswordHash = new SqlCommand(storedProcedure1, connection))
                 {
+                    getPasswordHash.CommandType = CommandType.StoredProcedure;
                     getPasswordHash.Parameters.AddWithValue("@username", Username);
 
                    
@@ -156,10 +160,11 @@ namespace Bike_Store
 
                 string inputPassword = HashPassword(Password, salt);
 
-                string query2 = "SELECT username, passwordHash FROM Users WHERE username = @username AND passwordHash = @password";
+                string storeProcedure2 = "dbo.usp_Login_Verify";
 
-                using (SqlCommand command = new SqlCommand(query2, connection))
+                using (SqlCommand command = new SqlCommand(storeProcedure2, connection))
                 {
+                    command.CommandType = CommandType.StoredProcedure;
                     command.Parameters.AddWithValue("@username", Username);
                     command.Parameters.AddWithValue("@password", inputPassword);
 
