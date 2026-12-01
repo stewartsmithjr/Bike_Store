@@ -53,6 +53,7 @@
     <Compile Include="Create_User.Designer.cs">
       <DependentUpon>Create_User.cs</DependentUpon>
     </Compile>
+    <Compile Include="Customer.cs" />
     <Compile Include="Error_Log.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -71,6 +72,7 @@
     <Compile Include="Invoice.Designer.cs">
       <DependentUpon>Invoice.cs</DependentUpon>
     </Compile>
+    <Compile Include="InvoiceData.cs" />
     <Compile Include="Login.cs" />
     <Compile Include="Login_Form.cs">
       <SubType>Form</SubType>
@@ -157,6 +159,12 @@
     <Content Include="BikeStore_log.ldf">
       <DependentUpon>BikeStore.mdf</DependentUpon>
     </Content>
+    <Content Include="StoredProcedures\usp_Customer_Add.sql" />
+    <Content Include="StoredProcedures\usp_Customer_Search.sql" />
+    <Content Include="StoredProcedures\usp_Customer_Update.sql" />
+    <Content Include="StoredProcedures\usp_Invoice_Details.sql" />
+    <Content Include="StoredProcedures\usp_Invoice_Header.sql" />
+    <Content Include="StoredProcedures\usp_SalesReport_GetByDateRange.sql" />
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
