@@ -162,10 +162,18 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </Content>
     <None Include="StoredProcedures\usp_Customer_Add.sql" />
-    <None Include="StoredProcedures\usp_Customer_Search.sql" />
-    <None Include="StoredProcedures\usp_Customer_Update.sql" />
-    <None Include="StoredProcedures\usp_Invoice_Details.sql" />
-    <None Include="StoredProcedures\usp_Invoice_Header.sql" />
+    <Content Include="StoredProcedures\usp_Customer_Search.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="StoredProcedures\usp_Customer_Update.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="StoredProcedures\usp_Invoice_Details.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Include="StoredProcedures\usp_Invoice_Header.sql">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>
