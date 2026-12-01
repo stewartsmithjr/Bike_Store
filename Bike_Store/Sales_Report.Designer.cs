@@ -28,9 +28,9 @@ namespace Bike_Store
         /// </summary>
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle7 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle8 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle9 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle10 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle11 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle12 = new System.Windows.Forms.DataGridViewCellStyle();
             this.grpReportRange = new System.Windows.Forms.GroupBox();
             this.btnExportReport = new System.Windows.Forms.Button();
             this.btnGenerateReport = new System.Windows.Forms.Button();
@@ -53,6 +53,7 @@ namespace Bike_Store
             this.lblTotalSold = new System.Windows.Forms.Label();
             this.outTotalSold = new System.Windows.Forms.Label();
             this.btnClose = new System.Windows.Forms.Button();
+            this.saveFileDialog1 = new System.Windows.Forms.SaveFileDialog();
             this.grpReportRange.SuspendLayout();
             ((System.ComponentModel.ISupportInitialize)(this.dgvSalesReport)).BeginInit();
             this.SuspendLayout();
@@ -229,8 +230,8 @@ namespace Bike_Store
             // 
             // colQty
             // 
-            dataGridViewCellStyle7.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            this.colQty.DefaultCellStyle = dataGridViewCellStyle7;
+            dataGridViewCellStyle10.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            this.colQty.DefaultCellStyle = dataGridViewCellStyle10;
             this.colQty.FillWeight = 35F;
             this.colQty.HeaderText = "Qty";
             this.colQty.Name = "colQty";
@@ -238,8 +239,8 @@ namespace Bike_Store
             // 
             // colOrderDate
             // 
-            dataGridViewCellStyle8.Format = "MM/dd/yyyy HH:mm";
-            this.colOrderDate.DefaultCellStyle = dataGridViewCellStyle8;
+            dataGridViewCellStyle11.Format = "MM/dd/yyyy HH:mm";
+            this.colOrderDate.DefaultCellStyle = dataGridViewCellStyle11;
             this.colOrderDate.FillWeight = 80F;
             this.colOrderDate.HeaderText = "Order Date";
             this.colOrderDate.Name = "colOrderDate";
@@ -247,9 +248,9 @@ namespace Bike_Store
             // 
             // colTotalValue
             // 
-            dataGridViewCellStyle9.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
-            dataGridViewCellStyle9.Format = "C2";
-            this.colTotalValue.DefaultCellStyle = dataGridViewCellStyle9;
+            dataGridViewCellStyle12.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleRight;
+            dataGridViewCellStyle12.Format = "C2";
+            this.colTotalValue.DefaultCellStyle = dataGridViewCellStyle12;
             this.colTotalValue.FillWeight = 70F;
             this.colTotalValue.HeaderText = "Total Value";
             this.colTotalValue.Name = "colTotalValue";
@@ -338,5 +339,6 @@ namespace Bike_Store
         private System.Windows.Forms.Label lblTotalSold;
         private System.Windows.Forms.Label outTotalSold;
         private System.Windows.Forms.Button btnClose;
+        private System.Windows.Forms.SaveFileDialog saveFileDialog1;
     }
 }

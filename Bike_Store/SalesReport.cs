@@ -1,11 +1,12 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data;
 using System.Data.SqlClient;
+using System.IO;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Data;
 
 namespace Bike_Store
 {
@@ -62,7 +63,7 @@ namespace Bike_Store
                         salesRecords.Clear();
                         while (reader.Read())
                         {
-                           
+
                             salesRecords.Add(new DataGridViewRow
                             {
                                 Cells =
@@ -93,15 +94,10 @@ namespace Bike_Store
             return total;
         }
 
-        
 
 
-        public DataGridViewRowCollection ExportReport()
-        {
-            if(salesRecords == null) {
-                return null;
-            }
-            return salesRecords;
-        }
+
+
+
     }
 }
