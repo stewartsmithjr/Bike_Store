@@ -72,7 +72,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.GetBaseException().Message, "Database Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "Unable to add customer.", "|| Database Error ||");
             }
         }
 
@@ -102,11 +102,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    ex.GetBaseException().Message,
-                    "|| Database Error ||",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "Unable to search customers.", "|| Database Error ||");
             }
         }
 
@@ -168,8 +164,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show(
-                    ex.GetBaseException().Message, "|| Database Error ||", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "Unable to update customer.", "|| Database Error ||");
             }
         }
 

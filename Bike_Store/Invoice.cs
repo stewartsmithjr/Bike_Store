@@ -108,8 +108,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.GetBaseException().Message,"|| Invoice Database Error ||",
-                    MessageBoxButtons.OK,MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "Unable to load the invoice.", "|| Invoice Database Error ||");
             }
         }
         private void btnCloseReceipt_Click(object sender, EventArgs e)
