@@ -54,6 +54,7 @@
       <DependentUpon>Create_User.cs</DependentUpon>
     </Compile>
     <Compile Include="Customer.cs" />
+    <Compile Include="ErrorLog.cs" />
     <Compile Include="Error_Log.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -102,6 +103,7 @@
     <Compile Include="Sales_Report.Designer.cs">
       <DependentUpon>Sales_Report.cs</DependentUpon>
     </Compile>
+    <Compile Include="Session.cs" />
     <Compile Include="ShoppingCartData.cs" />
     <Compile Include="Shopping_Cart.cs">
       <SubType>Form</SubType>
@@ -164,6 +166,8 @@
     <Content Include="StoredProcedures\usp_Customer_Add.sql" />
     <Content Include="StoredProcedures\usp_Customer_Search.sql" />
     <Content Include="StoredProcedures\usp_Customer_Update.sql" />
+    <Content Include="StoredProcedures\usp_ErrorLog_GetByDateRange.sql" />
+    <Content Include="StoredProcedures\usp_ErrorLog_Insert.sql" />
     <Content Include="StoredProcedures\usp_Invoice_Details.sql" />
     <Content Include="StoredProcedures\usp_Invoice_Header.sql" />
     <Content Include="StoredProcedures\usp_SalesReport_GetByDateRange.sql" />

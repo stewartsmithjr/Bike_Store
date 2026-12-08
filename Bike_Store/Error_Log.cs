@@ -1,10 +1,13 @@
 using System;
+using System.Collections.Generic;
 using System.Windows.Forms;
 
 namespace Bike_Store
 {
     public partial class Error_Log : Form
     {
+        private const string HeadingText = "Logged Application Errors";
+
         public Error_Log()
         {
             InitializeComponent();
@@ -13,12 +16,7 @@ namespace Bike_Store
         private void Error_Log_Load(object sender, EventArgs e)
         {
             Validation_Helper.ResetDateTimeRange(dtpStartDate, dtpStartTime, dtpEndDate, dtpEndTime);
-
-            // Sample rows from the screen design so the layout can be reviewed.
-            DateTime today = DateTime.Today;
-            dgvErrorLog.Rows.Clear();
-            dgvErrorLog.Rows.Add(1002, today.AddHours(10.25), "BIKESTORE\\clerk2", 50000, "Order save failed.");
-            dgvErrorLog.Rows.Add(1001, today.AddHours(9.5), "BIKESTORE\\clerk1", 50000, "Unable to retrieve product record.");
+            ShowErrors(ErrorLog.GetErrors);
         }
 
         private void btnFilterErrors_Click(object sender, EventArgs e)
@@ -26,37 +24,94 @@ namespace Bike_Store
             if (!Validation_Helper.ValidDateTimeRange(dtpStartDate, dtpStartTime, dtpEndDate, dtpEndTime))
                 return;
 
-            MessageBox.Show(
-                "Error filter date and time range passed validation.",
-                "Validation Successful!",
-                MessageBoxButtons.OK,
-                MessageBoxIcon.Information);
+            DateTime start = Validation_Helper.CombineDateAndTime(dtpStartDate, dtpStartTime);
+            // Include errors logged during the end minute.
+            DateTime endExclusive = Validation_Helper.CombineDateAndTime(dtpEndDate, dtpEndTime).AddMinutes(1);
+
+            ShowErrors(() => ErrorLog.FilterErrors(start, endExclusive));
         }
 
-        // Clears the screen back to the default filter range.
         private void btnRefresh_Click(object sender, EventArgs e)
         {
             Validation_Helper.ResetDateTimeRange(dtpStartDate, dtpStartTime, dtpEndDate, dtpEndTime);
-            dgvErrorLog.ClearSelection();
-            txtErrorDetails.Clear();
+            ShowErrors(ErrorLog.GetErrors);
             dtpStartDate.Focus();
+        }
+
+        private void ShowErrors(Func<List<ErrorLogEntry>> getErrors)
+        {
+            List<ErrorLogEntry> errors;
+            try
+            {
+                errors = getErrors();
+            }
+            catch (Exception ex)
+            {
+                dgvErrorLog.Rows.Clear();
+                lblErrorsHeading.Text = HeadingText;
+                ErrorLog.Handle(ex, "Unable to load the error log.", "|| Error Log ||");
+                return;
+            }
+
+            dgvErrorLog.Rows.Clear();
+            foreach (ErrorLogEntry error in errors)
+            {
+                int rowIndex = dgvErrorLog.Rows.Add(
+                    error.ErrorLogID,
+                    error.ErrorTime,
+                    error.UserName,
+                    error.ErrorNumber,
+                    error.ErrorMessage);
+                dgvErrorLog.Rows[rowIndex].Tag = error;
+            }
+
+            lblErrorsHeading.Text = errors.Count == 0
+                ? HeadingText + " - no errors found in this range"
+                : HeadingText + " (" + errors.Count + ")";
+
+            ShowSelectedErrorDetails();
         }
 
         private void dgvErrorLog_SelectionChanged(object sender, EventArgs e)
         {
-            if (dgvErrorLog.SelectedRows.Count == 0)
+            ShowSelectedErrorDetails();
+        }
+
+        private void ShowSelectedErrorDetails()
+        {
+            ErrorLogEntry error = dgvErrorLog.SelectedRows.Count == 0
+                ? null
+                : dgvErrorLog.SelectedRows[0].Tag as ErrorLogEntry;
+
+            if (error == null)
             {
                 txtErrorDetails.Clear();
                 return;
             }
 
-            DataGridViewRow row = dgvErrorLog.SelectedRows[0];
             txtErrorDetails.Text =
-                "Error ID:      " + row.Cells[colErrorLogID.Index].FormattedValue + Environment.NewLine +
-                "Error Time:    " + row.Cells[colErrorTime.Index].FormattedValue + Environment.NewLine +
-                "User Name:     " + row.Cells[colUserName.Index].FormattedValue + Environment.NewLine +
-                "Error Number:  " + row.Cells[colErrorNumber.Index].FormattedValue + Environment.NewLine +
-                "Message:       " + row.Cells[colErrorMessage.Index].FormattedValue;
+                Field("Error ID:", error.ErrorLogID) +
+                    Field("Error Time:", error.ErrorTime.ToString("MM/dd/yyyy HH:mm:ss")) + Environment.NewLine +
+                Field("User Name:", error.UserName) +
+                    Field("Error Number:", error.ErrorNumber) + Environment.NewLine +
+                Field("Severity:", DisplayValue(error.ErrorSeverity)) +
+                    Field("State:", DisplayValue(error.ErrorState)) + Environment.NewLine +
+                "Location:".PadRight(14) + DisplayValue(error.ErrorProcedure) +
+                    (error.ErrorLine.HasValue ? " (line " + error.ErrorLine + ")" : "") + Environment.NewLine +
+                Environment.NewLine +
+                "Message:" + Environment.NewLine +
+                error.ErrorMessage;
+        }
+
+        private static string Field(string label, object value)
+        {
+            return (label.PadRight(14) + value).PadRight(40);
+        }
+
+        private static string DisplayValue(object value)
+        {
+            string text = value == null ? "" : value.ToString();
+            return text.Length == 0 ? "-" : text;
         }
 
         private void btnClose_Click(object sender, EventArgs e)

@@ -80,7 +80,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Database error: " + ex.Message);
+                ErrorLog.Handle(ex, "Unable to load products.", "|| Database Error ||");
             }
         }
 
@@ -154,7 +154,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show(ex.Message);
+                ErrorLog.Handle(ex, "Unable to search products.", "|| Database Error ||");
             }
         }
 
@@ -192,8 +192,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to add product: " +
-                    ex.Message);
+                ErrorLog.Handle(ex, "Unable to add product.", "|| Database Error ||");
             }
         }
 
@@ -229,8 +228,7 @@ namespace Bike_Store
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unable to update product: " +
-                    ex.Message);
+                ErrorLog.Handle(ex, "Unable to update product.", "|| Database Error ||");
             }
         }
 

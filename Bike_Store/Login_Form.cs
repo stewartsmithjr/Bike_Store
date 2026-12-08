@@ -59,6 +59,7 @@ namespace Bike_Store
 
             if(validLogin)
             {
+                Session.Username = username;
                 this.Hide();
 
                 mainMenuForm = new Main_Menu(this);
@@ -83,6 +84,7 @@ namespace Bike_Store
 
         public void Logout()
         {
+            Session.Username = null;
             mainMenuForm.Close();
             this.Show();
             usernameTextBox.Text = "";

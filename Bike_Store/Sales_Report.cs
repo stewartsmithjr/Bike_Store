@@ -89,20 +89,17 @@ namespace Bike_Store
                 MessageBox.Show("Report exported to:\n" + filePath, "Export Complete",
                     MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-            catch (UnauthorizedAccessException)
+            catch (UnauthorizedAccessException ex)
             {
-                MessageBox.Show("You don't have permission to save a file in this folder.",
-                    "Access Denied", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "You don't have permission to save a file in this folder.", "Access Denied");
             }
             catch (IOException ex)
             {
-                MessageBox.Show("Could not save the file. If it's open in another program, close it and try again.\n\n" + ex.Message,
-                    "File Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "Could not save the file. If it's open in another program, close it and try again.", "File Error");
             }
             catch (Exception ex)
             {
-                MessageBox.Show("Unexpected error: " + ex.Message,
-                    "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                ErrorLog.Handle(ex, "Unable to export the report.", "Error");
             }
         }
         private void btnClose_Click(object sender, EventArgs e)
