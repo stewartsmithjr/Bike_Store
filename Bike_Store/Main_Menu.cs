@@ -124,7 +124,7 @@ namespace Bike_Store
 
         private void aboutToolStripMenuItem_Click(object sender, EventArgs e)
         {
-            string aboutMessage = "Bike Store Application\nVersion 1.0\nDeveloped by:Yandro Agulla\r\nKyara Crews\r\nKyara Crews\r\nJoao-Roberto Doering\r\nJoao-Roberto Doering\r\nStewart Smith Jr\r\nStewart Smith Jr ";
+            string aboutMessage = "Bike Store Application\nVersion 1.0\r\nDeveloped by:\r\nYandro Agulla\r\nKyara Crews\r\nJoao-Roberto Doering\r\nStewart Smith Jr";
 
             MessageBox.Show(aboutMessage, "About", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
